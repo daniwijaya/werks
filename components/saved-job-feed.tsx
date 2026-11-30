@@ -24,7 +24,7 @@ export function SavedJobFeed({ jobs }: { jobs: Job[] }) {
           <Image src="/images/werk-empty-saved-jobs.png" alt="" width={1317} height={1317} sizes="(max-width: 700px) 70vw, 240px" />
           <h2>Your shortlist starts here.</h2>
           <p>Save jobs that catch your eye and they’ll show up here.</p>
-          <Link className="button-secondary" href="/jobs">Explore jobs</Link>
+          <Link className="button-secondary" href="/">Explore the community</Link>
         </div>
       )}
     </section>

@@ -2,10 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Search } from "lucide-react";
+import { useDismissableDetails } from "@/components/use-dismissable-details";
 
 type Option = { label: string; value: string };
 export function DropdownSelect({ name, label, value = "", options, compact = false, searchable = false }: { name: string; label: string; value?: string; options: Option[]; compact?: boolean; searchable?: boolean }) {
   const root = useRef<HTMLDetailsElement>(null);
+  useDismissableDetails(root);
   const [selected, setSelected] = useState(value);
   const [query, setQuery] = useState("");
   const selectedLabel = options.find(option => option.value === selected)?.label ?? options[0]?.label ?? label;
@@ -16,24 +18,6 @@ export function DropdownSelect({ name, label, value = "", options, compact = fal
     setQuery("");
     if (root.current) root.current.open = false;
   }, [value]);
-
-  useEffect(() => {
-    function closeOutside(event: PointerEvent) {
-      if (root.current && !root.current.contains(event.target as Node)) root.current.open = false;
-    }
-    function closeOnEscape(event: KeyboardEvent) {
-      if (event.key === "Escape" && root.current?.open) {
-        root.current.open = false;
-        root.current.querySelector("summary")?.focus();
-      }
-    }
-    document.addEventListener("pointerdown", closeOutside);
-    document.addEventListener("keydown", closeOnEscape);
-    return () => {
-      document.removeEventListener("pointerdown", closeOutside);
-      document.removeEventListener("keydown", closeOnEscape);
-    };
-  }, []);
 
   return <details ref={root} className={`dropdown-select ${compact ? "dropdown-compact" : ""}`}>
     <summary aria-label={`${label}: ${selectedLabel}`}>

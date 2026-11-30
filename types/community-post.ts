@@ -15,6 +15,7 @@ export type CommunityPost = {
   id: string;
   authorName: string;
   authorInitials: string;
+  authorAvatarUrl?: string;
   publishedLabel: string;
   publishedAt: string;
   text: string;
@@ -23,6 +24,9 @@ export type CommunityPost = {
   externalUrl?: string;
   externalLinkText?: string;
   isOwner?: boolean;
+  appreciationCount?: number;
+  appreciated?: boolean;
+  saved?: boolean;
 };
 
 export type ModerationPresentationState =

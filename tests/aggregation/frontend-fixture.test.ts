@@ -73,23 +73,13 @@ test("saved jobs renders only the locally saved fixture", () => {
   assert.match(html, /Test fixture only — no real vacancy/);
 });
 
-test("search page renders matching fixture jobs, respects filters, and shows empty state", async () => {
-  const { default: JobsPage } = loadTsx<{ default: (props: { searchParams: Promise<Record<string, string>> }) => Promise<React.ReactNode> }>(
-    "../../app/jobs/page.tsx", {
-      ...sharedMocks,
-      "@/lib/jobs/public-jobs": { loadPublicJobs: async () => ({ status: "success", jobs: [fixture] }) },
-    },
-  );
+test("legacy job routes redirect to the community experience", async () => {
+  const redirects: string[] = [];
+  const nextNavigation = { redirect: (path: string) => { redirects.push(path); throw new Error("NEXT_REDIRECT"); } };
+  const { default: JobsPage } = loadTsx<{ default: () => never }>("../../app/jobs/page.tsx", { "next/navigation": nextNavigation });
+  const { default: SavedJobsPage } = loadTsx<{ default: () => never }>("../../app/saved-jobs/page.tsx", { "next/navigation": nextNavigation });
 
-  const match = await JobsPage({ searchParams: Promise.resolve({ q: "Product Designer", location: "Jakarta", discipline: "Product Design", mode: "Hybrid", type: "Full-time" }) });
-  const matchedHtml = renderToStaticMarkup(match as React.ReactElement);
-  assert.match(matchedHtml, /Product Designer \(Fixture\)/);
-  assert.match(matchedHtml, /<strong>1<\/strong> opportunity/);
-  assert.match(matchedHtml, /Test fixture only — no real vacancy/);
-
-  const noMatch = await JobsPage({ searchParams: Promise.resolve({ q: "Nonexistent role" }) });
-  const emptyHtml = renderToStaticMarkup(noMatch as React.ReactElement);
-  assert.match(emptyHtml, /<strong>0<\/strong> opportunities/);
-  assert.match(emptyHtml, /No jobs found\./);
-  assert.ok(!emptyHtml.includes("Product Designer (Fixture)"));
+  assert.throws(() => JobsPage(), /NEXT_REDIRECT/);
+  assert.throws(() => SavedJobsPage(), /NEXT_REDIRECT/);
+  assert.deepEqual(redirects, ["/", "/saved"]);
 });

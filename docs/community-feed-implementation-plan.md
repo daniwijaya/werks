@@ -1,9 +1,36 @@
 # WERKS Community Feed — Implementation Plan
 
-**Status:** architecture audit plus Phase C2 UI implementation authorized; backend/auth/moderation integrations remain out of scope  
-**Audit baseline:** `feature/community-feed`, based on `origin/main` at `092e5a1`  
-**Working tree at start:** clean  
-**Database, production settings, job sources, and existing aggregation code:** unchanged
+**Status:** Phases C2–C4 implemented and validated locally; Phase C5 interactions implemented locally, with additive migration approval and admin configuration pending
+**Audit baseline:** `feature/community-feed`, based on `origin/main` at `092e5a1`
+**Current branch:** `feature/community-feed`
+**Database and production settings:** Neon development migrations through `0010` verified applied; C5 migration `0011` is prepared but unapplied; production unchanged
+
+## Phase C3 implementation update (November 25, 2026)
+
+- Added Auth.js v5 with Google as the sole provider, Drizzle adapter tables, database-backed sessions, a minimal header account menu, and draft-preserving sign-in from the composer.
+- Added additive local migrations `0008_large_madame_masque` and `0009_new_kabuki`; neither has been applied to Neon.
+- Added private authenticated draft create/read/update/delete handlers and a public chronological loader that requires `published` plus moderation `approved`, and excludes expired/deleted records.
+- Added local sessionStorage text/link/category retention and IndexedDB image retention through the Google redirect. Draft submissions persist as private `draft` records and never auto-publish.
+- Added optional private Cloudflare R2 upload configuration, signed upload, ownership checks, image decode/re-encoding, EXIF stripping, size/dimension checks, and a cleanup command. R2 credentials/CORS/account are not configured and remote upload has not been verified.
+- The post length is 1,000 characters (the C2 UI's current product requirement), not the 2,000-character proposal written earlier in this plan.
+- Production migration, OAuth, R2, and cleanup scheduling require separate setup and validation. No production credentials, database, deployment, or repository settings were changed.
+
+## Phase C4 implementation update (November 25, 2026)
+
+- Connected the existing composer to authenticated create/edit submission endpoints; new and edited submissions enter a private moderation state before any public status can be set.
+- Added Indonesian/English rule checks, duplicate fingerprints, serialized per-user rate limits, bounded moderation retries, OpenAI Moderation and optional Google Web Risk adapters, compact decision metadata, and an audit log.
+- Added owner-only edit/removal and an allowlisted emergency removal endpoint. Public feed queries continue to require approved/published rows and exclude expired or removed posts.
+- Development fixtures are now opt-in (`COMMUNITY_USE_FIXTURES=true`); normal local and production requests read Neon. Image publication remains disabled until storage and image moderation are ready.
+- Additive migration `0010_community_c4_moderation` is prepared but not applied. C4 submission endpoints require it. `OPENAI_API_KEY`, `GOOGLE_WEB_RISK_API_KEY` (optional), `COMMUNITY_ADMIN_USER_IDS`, and configurable per-user limits are documented in `.env.example`; no provider keys were added.
+- Automated provider tests are mocked. No real moderation request or post publication was performed. The development database remains at migrations `0000`–`0009`; see `docs/community-feed-phase-c4-report.md` for approval-required steps and remaining limitations.
+
+## Phase C4.1 and C5 implementation update (November 25, 2026)
+
+- The owner completed the Phase C4.1 local integration flow. Read-only verification in this phase confirmed the development Neon endpoint `werks-c3-dev` is reachable through pooled and direct URLs and has 11 migration records, ending at `0010`; no C5 migration was applied.
+- `0011_community_c5_interactions` adds unique per-user/post appreciation and bookmark relations plus private, deduplicated reports. It is additive and leaves all job tables, records, and source activation state unchanged.
+- Appreciation counts and viewer state are returned in batched queries. Authenticated users can persist appreciation/bookmarks; `/saved` now shows Saved Posts and `/saved-jobs` retains the former localStorage Saved Jobs page.
+- Community posts now have `/posts/[id]` permalinks, native share/copy fallback, and WhatsApp sharing. The report dialog stores private reports and performs bounded automated reassessment; report volume alone never removes content. Severe independent moderation signals may hide a post, with allowlisted admin re-assessment available.
+- Local automated checks pass. The C5 migration still needs explicit owner approval before applying to `werks-c3-dev`. See `docs/community-feed-phase-c5-report.md` for environment status, implementation limits, test results, and exact next steps.
 
 ## Product direction
 

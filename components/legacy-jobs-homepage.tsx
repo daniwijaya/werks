@@ -19,7 +19,7 @@ export function LegacyJobsHomepage() {
         <h1>Find <em>design</em> jobs<br />across Indonesia.</h1>
         <p className="hero-sub">Discover the latest opportunities in product, UI/UX,<br className="desktop-break" /> graphic, and more — all in one place.</p>
       </div>
-      <form className="search-panel" action="/jobs">
+      <form className="search-panel" action="/">
         <label className="keyword-field">
           <Search size={20} />
           <input aria-label="Job title, company, or keyword" name="q" placeholder="Search for job title, company, or keyword..." />
