@@ -1,0 +1,1 @@
+CREATE INDEX "community_post_reports_created_idx" ON "community_post_reports" USING btree ("created_at");

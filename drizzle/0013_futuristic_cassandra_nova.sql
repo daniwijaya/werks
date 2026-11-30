@@ -1,0 +1,1 @@
+ALTER TABLE "community_post_reports" ADD CONSTRAINT "community_post_reports_exactly_one_reporter" CHECK (("community_post_reports"."reporter_user_id" IS NOT NULL AND "community_post_reports"."anonymous_reporter_hash" IS NULL) OR ("community_post_reports"."reporter_user_id" IS NULL AND "community_post_reports"."anonymous_reporter_hash" IS NOT NULL));

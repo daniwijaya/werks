@@ -1,0 +1,2 @@
+ALTER TABLE "community_post_reports" DROP CONSTRAINT "community_post_reports_exactly_one_reporter";--> statement-breakpoint
+ALTER TABLE "community_post_reports" ADD CONSTRAINT "community_post_reports_at_most_one_reporter" CHECK (NOT ("community_post_reports"."reporter_user_id" IS NOT NULL AND "community_post_reports"."anonymous_reporter_hash" IS NOT NULL));

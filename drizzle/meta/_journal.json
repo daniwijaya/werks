@@ -57,6 +57,111 @@
       "when": 1795496653820,
       "tag": "0007_lively_hulk",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795588644396,
+      "tag": "0008_large_madame_masque",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795589429537,
+      "tag": "0009_new_kabuki",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795599721518,
+      "tag": "0010_community_c4_moderation",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1795604702057,
+      "tag": "0011_community_c5_interactions",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1795688692920,
+      "tag": "0012_loud_sersi",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1795688766836,
+      "tag": "0013_futuristic_cassandra_nova",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1795689370107,
+      "tag": "0014_spooky_agent_brand",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1795689422182,
+      "tag": "0015_lumpy_siren",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1795689593537,
+      "tag": "0016_friendly_strong_guy",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1795699810950,
+      "tag": "0017_account_moderation_phase2c",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1795738397368,
+      "tag": "0018_worthless_major_mapleleaf",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1795759166140,
+      "tag": "0019_same_madelyne_pryor",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1795760552955,
+      "tag": "0020_sour_sphinx",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1795771336000,
+      "tag": "0021_authenticator_audit_events",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1795937027086,
+      "tag": "0022_heavy_obadiah_stane",
+      "breakpoints": true
     }
   ]
 }

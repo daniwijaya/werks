@@ -22,17 +22,31 @@
     "sync:career-pages": "node --experimental-strip-types scripts/sync-career-pages.ts",
     "smoke:jobicy": "node --experimental-strip-types scripts/smoke-jobicy.ts",
     "test:aggregation": "node --experimental-strip-types --test tests/aggregation/*.test.ts",
-    "test:community-ui": "node --experimental-strip-types --test tests/community-feed.test.ts"
+    "test:community-ui": "node --experimental-strip-types --test tests/community-feed.test.ts tests/community-auth-persistence.test.ts tests/community-moderation.test.ts tests/community-publication-security.test.ts tests/community-interactions.test.ts tests/community-account-moderation.test.ts",
+    "test:privacy": "node --experimental-strip-types --test tests/privacy-security.test.ts tests/privacy-deletion-totp.test.ts tests/privacy-admin-authenticator.test.ts tests/privacy-deletion-failure.test.ts tests/privacy-oauth-revocation.test.ts",
+    "privacy:totp-lockout-uat": "node --experimental-strip-types scripts/privacy-totp-lockout-uat.ts",
+    "privacy:retention:preview": "node --experimental-strip-types scripts/preview-data-retention.ts",
+    "privacy:retention:apply": "node --experimental-strip-types scripts/preview-data-retention.ts --apply",
+    "test:retention": "node --experimental-strip-types --test tests/data-retention-preview.test.ts tests/data-retention-cleanup.test.ts tests/retention-backup-attestation.test.ts",
+    "privacy:deletion": "node --experimental-strip-types scripts/privacy-deletion-cli.ts",
+    "privacy:export": "node --experimental-strip-types scripts/privacy-data-export-cli.ts",
+    "privacy:export:db-uat": "node --experimental-strip-types scripts/privacy-data-export-db-uat.ts",
+    "privacy:export:decrypt": "node scripts/privacy-export-decrypt.mjs"
   },
   "dependencies": {
+    "@auth/drizzle-adapter": "^1.11.3",
+    "@aws-sdk/client-s3": "^3.1177.0",
+    "@aws-sdk/s3-presigned-post": "^3.1177.0",
     "cheerio": "^1.2.0",
     "drizzle-orm": "^0.45.4",
     "fast-xml-parser": "^5.12.1",
     "lucide-react": "^0.468.0",
-    "next": "15.5.28",
+    "next": "15.5.29",
+    "next-auth": "^5.0.0-beta.32",
     "postgres": "^4.1.1",
     "react": "19.1.1",
-    "react-dom": "19.1.1"
+    "react-dom": "19.1.1",
+    "sharp": "^0.35.5"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
@@ -41,7 +55,12 @@
     "dotenv": "^18.0.10",
     "drizzle-kit": "^0.31.11",
     "eslint": "^9.16.0",
-    "eslint-config-next": "15.5.28",
+    "eslint-config-next": "15.5.29",
     "typescript": "^5.7.2"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "8.5.23"
+    }
   }
 }

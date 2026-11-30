@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "community_post_attachments_one_per_post_uidx" ON "community_post_attachments" USING btree ("post_id");

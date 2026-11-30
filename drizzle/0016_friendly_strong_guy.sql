@@ -1,0 +1,1 @@
+ALTER TYPE "public"."community_post_status" ADD VALUE 'temporarily_hidden';
