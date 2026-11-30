@@ -1,9 +1,8 @@
 name: WERKS job aggregation
 
-on:
-  workflow_dispatch:
-  schedule:
-    - cron: "23 */6 * * *"
+# Legacy job aggregation is intentionally inactive. Keep this workflow and its
+# history for now; do not add triggers until the product direction is reviewed.
+on: {}
 
 permissions:
   contents: read

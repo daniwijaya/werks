@@ -1,3 +1,4 @@
+import { logSafeError } from "../lib/safe-logging.ts";
 import { fetchGreenhouseJobs } from "../lib/aggregation/greenhouse.ts";
 
 const boardIdentifier = process.env.GREENHOUSE_TEST_BOARD ?? "xendit";
@@ -13,6 +14,6 @@ try {
     stored: false,
   }, null, 2));
 } catch (error) {
-  console.error(error instanceof Error ? error.message : error);
+  logSafeError(error);
   process.exitCode = 1;
 }

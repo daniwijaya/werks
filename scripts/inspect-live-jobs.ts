@@ -1,3 +1,4 @@
+import { logSafeError } from "../lib/safe-logging.ts";
 import dotenv from "dotenv";
 import { count, desc, eq } from "drizzle-orm";
 import { getDatabase } from "../db/client.ts";
@@ -46,6 +47,6 @@ async function main() {
 }
 
 main().catch((error) => {
-  console.error(error instanceof Error ? error.message : error);
+  logSafeError(error);
   process.exitCode = 1;
 });

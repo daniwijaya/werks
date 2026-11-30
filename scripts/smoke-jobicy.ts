@@ -1,3 +1,4 @@
+import { logSafeError } from "../lib/safe-logging.ts";
 import { fetchJobicyJobs } from "../lib/aggregation/jobicy.ts";
 
 try {
@@ -11,6 +12,6 @@ try {
     attribution: "Source: Jobicy",
   }, null, 2));
 } catch (error) {
-  console.error(error instanceof Error ? error.message : error);
+  logSafeError(error);
   process.exitCode = 1;
 }

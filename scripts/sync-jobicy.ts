@@ -1,3 +1,4 @@
+import { logSafeError } from "../lib/safe-logging.ts";
 import dotenv from "dotenv";
 import { getDatabase } from "../db/client.ts";
 import { syncApprovedJobicySources } from "../lib/aggregation/sync-jobicy.ts";
@@ -22,6 +23,6 @@ async function main() {
 }
 
 main().catch((error) => {
-  console.error(error instanceof Error ? error.message : error);
+  logSafeError(error);
   process.exitCode = 1;
 });
