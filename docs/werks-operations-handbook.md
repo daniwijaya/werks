@@ -13,6 +13,21 @@ This handbook is a practical index to the current procedures, not authorization 
 - Keep unresolved requests, appeals, active restrictions, legal holds, and blocked deletion operations open and protected. Unknown or inconsistent state means stop and investigate.
 - A preview is not approval to delete. A successful development UAT is not production authorization.
 
+## Web security pre-launch verification
+
+The application sets `nosniff`, a strict-origin cross-origin referrer policy, frame denial, and a restrictive camera/microphone/geolocation Permissions Policy. HSTS is deferred until the Vercel edge and all relevant HTTPS hosts are verified. A CSP Report-Only probe is limited to local development; it has no remote reporting destination and does not block pages. Do not copy browser violation details into public or broadly shared records.
+
+Before launch, an authorized operator should verify in a browser and with response headers that:
+
+- [ ] The four application headers appear on representative pages and API responses, and Vercel does not replace or conflict with them.
+- [ ] `www.werks.id` is canonical; the root domain redirect and Vercel alias behave as expected. Confirm HSTS at the edge only after HTTPS coverage is established.
+- [ ] Auth.js session and OAuth state cookies are `Secure` on HTTPS, `HttpOnly`, `SameSite=Lax`, path-scoped as expected, and have no unexpected `Domain` attribute. Inspect attributes only; never copy cookie values.
+- [ ] WERKS privacy and report cookies retain their current short lifetimes and paths, with `Secure` on production HTTPS.
+- [x] Local Authentication & Session UAT passed on 2026-12-02: initial sign-out, Google Sign-In, session persistence after refresh, and final sign-out/session-cookie removal. The operator checked attributes only: `HttpOnly`, `SameSite=Lax`, `Domain=localhost`, `Path=/`, about 30-day expiration, and no `Secure` on local HTTP. No cookie value was recorded. Production HTTPS attributes and OAuth remain unchecked.
+- [x] Local CSP Report-Only rendered-route review completed on `/`, `/privacy`, and `/saved` in signed-in state: pages rendered normally with no visible hydration errors or blocked resources. Console summaries included inline style/script and development `unsafe-eval` reports; exact source attribution was not available. These were Report-Only and non-blocking. Keep the probe development-only; do not add `unsafe-inline` or `unsafe-eval`, export reports, or enable a reporting service.
+
+This checklist records verification tasks; it does not authorize production access or provider changes. Complete those only through the separately approved Phase 4C procedure.
+
 ## Daily checklist
 
 - [ ] Check `werks.indonesia@gmail.com` and the Admin Privacy Requests queue for new requests, replies, identity-verification needs, and approaching deadlines. The application does not guarantee an alert or response SLA.
@@ -20,6 +35,37 @@ This handbook is a practical index to the current procedures, not authorization 
 - [ ] Review active warnings, suspensions, bans, and appeals for the next required action. Keep unresolved appeal evidence represented in the protected external register; avoid sensitive free text in moderation notes.
 - [ ] Check for deletion operations in waiting, processing, blocked, or partial states. Maintain account restrictions until the documented recovery or completion checks support changing them.
 - [ ] Record receipt time, request/case reference, verification state, owner (currently the founder), next action, and applicable deadline in the existing system. Do not mark work completed before the action and verification are complete.
+
+### Initial-launch moderation and inbox cadence
+
+For the first 30 days after an initial production release, check the administrator report queue and `werks.indonesia@gmail.com` twice each operating day (start and end of the operator's day). This is a manual operating target, not continuous monitoring or a response-time promise. Review **Urgent** and **Critical** items first, including reports of exposed personal information, phishing, malware, or suspected recruitment fraud. Mark work in review, record a minimal factual note, and use supported administrator actions only when the evidence supports them.
+
+Use these provisional internal escalation triggers during that initial period:
+
+- **Urgent case:** begin assessment during the check where it is discovered, with an internal target of two hours after discovery. If it remains uncontained or unreviewed by the next scheduled check, stop new promotion/invitations and use the pre-verified legal or security escalation route where relevant. This target is not a statutory deadline or SLA. The application has no urgent-report alert, so discovery may be delayed until a manual check.
+- **Backlog:** if more than 10 reports are `new`/`in_review`, or the oldest unresolved report is over 24 hours old, pause promotion and new invitations until the queue is back within that threshold. If more than 25 are unresolved or any is over 48 hours old, treat capacity as exceeded, stop expanding access, and review whether the operator can safely continue the launch. Preserve report intake and case timestamps.
+- **Provider outage:** two unrelated submitters reporting a post stuck in safety checking within one hour, or a provider outage explicitly confirmed through an available status channel, is a suspected outage trigger. Do not publish pending content manually. Pause promotion/invitations while the provider state is assessed. If the issue is still unresolved after four hours, keep the service in reduced-growth mode and update affected users through the existing contact route as capacity allows. There is no admin queue for all pending publication checks, so these signals are incomplete.
+- **Operator unavailability:** if a scheduled review is missed by more than two hours, or an expected absence spans both daily checks (about 12 hours), pause promotion/invitations and attempt the alternate-contact route only if it has been verified. No qualified deputy or complete alternate-contact route is currently established. If no authorized moderator is available, do not share credentials or claim cases are monitored; preserve intake times and escalate time-sensitive matters only through independently verified counsel/provider channels.
+
+These thresholds are capacity controls, not legal deadlines. **Pausing promotion or invitations does not disable application posting or reporting.** The current application has no operator-controlled intake pause switch. Do not imply otherwise or attempt an unsupported database/provider workaround. After the first 30 days, review actual queue volume and operator capacity before changing the cadence; retain at least one inbox and queue check each operating day unless a separately approved operating plan says otherwise.
+
+### Abuse controls and limits
+
+Current source-level defaults are:
+
+- New non-draft posts: 5 per account per rolling 24 hours and 3 per account per 10 minutes. Same-author matching posts are blocked for a 90-day lookback. These are per-account controls, not a global posting cap.
+- Authenticated reports: 5 per account per rolling 24 hours. Anonymous reports: a global 500 per rolling 24 hours by default. The code permits configuring this anonymous cap as low as 100; it is not an individual anonymous user's quota.
+- Each post: at most 20 reports per rolling 24 hours. A reporter can report the same post only once; database uniqueness and transaction locks protect concurrent duplicates.
+
+Anonymous rate grouping uses a short-lived cookie-derived pseudonym, not an IP limit. Clearing the cookie or switching browser/device can bypass per-reporter grouping; distributed accounts can bypass per-account post limits. Report counts are unverified signals and must not alone trigger a post hide or account penalty.
+
+For the initial 30-day launch period, **recommend configuring `COMMUNITY_MAX_ANONYMOUS_REPORTS_PER_DAY=100`**, the lowest value accepted by current code, instead of the default 500. This is a conservative ceiling for a single operator, not a guarantee that 100 cases are manageable or an IP-based defense. No setting has been changed. Confirm the effective production value and review backlog capacity in Phase 4C before launch. If traffic needs more protection, assess only existing Vercel Firewall options and current plan/usage limits; do not assume custom rate rules are included at no cost.
+
+Automated screening rejects a narrow set of obvious fee/credential requests, unrelated ads, suspicious URL formats, and unclear community relevance. OpenAI Moderation evaluates content-safety categories; it does not verify employers, vacancies, factual claims, or application destinations. External link validation is primarily format-based; Web Risk is not configured. The link warning does not establish that a destination is safe. Posts passing required checks can publish without prior human review. Provider failures leave candidate posts private, but there is no administrator queue for every such pending post. These limitations must be reflected in public-facing claims and moderator decisions.
+
+The protected administrator report queue is available only to configured administrators and contains reports, not every submitted or pending post. Review its Urgent/Critical filters first; report ordering and pagination do not replace triage. Warnings, suspensions, bans, and restoration are separately gated account controls. Do not describe them as operationally available until the schema, gate, administrator access, and workflow have been verified in the intended environment. Appeals remain manual through the contact email.
+
+For provider or queue overload, keep checks fail-closed, do not manually publish uncertain content, do not punish by report volume, and preserve the public report channel. Pause promotion/new invitations and apply the thresholds above. This reduces incoming growth but does not stop existing users from posting or reporting.
 
 ## Weekly checklist
 
@@ -177,7 +223,10 @@ When evidence conflicts, stop and verify against the latest dated final status a
 ## Launch blockers to close
 
 - Confirm controller/legal identity, processing bases, retention/legal obligations, international processing/transfer treatment, children’s-data position, and DPO/DPIA applicability with qualified Indonesian counsel.
-- Verify effective production provider configuration, OAuth publishing/redirect setup, hosting/database target, feature gates, logs, backups, recovery, and retention behavior.
+- Verify effective production provider configuration, OAuth publishing/redirect setup, hosting/database target, feature gates, logs, backups, recovery, and retention behavior. For community safety specifically: confirm the production deployment has the required OpenAI moderation credential and exact administrator allowlist without exposing values; verify the owner can open the report queue and unauthorized users cannot; confirm the intended anonymous-report cap (recommended initial value: 100/day); and verify the account-moderation schema, gate, and supported warning/restriction/restoration workflow before claiming those controls are available. Do not enable a gate until its schema and UAT prerequisites are independently verified.
+- Complete a synthetic production-readiness review of the public post/report flows under separately approved Phase 4C access: clean moderation result, provider-unavailable fail-closed behavior, report intake/deduplication, admin review/removal, and restoration/reassessment. Do not use real user content or deliberately generate high request volume. Production OAuth, provider, and deployment configuration remain unverified until this checklist is completed.
+- Inspect the existing Vercel Firewall configuration and current plan/usage terms before relying on it for application-level abuse controls. Vercel documents platform DDoS mitigation for all plans, but this does not rate-limit WERKS reports or verify job legitimacy; custom WAF controls must be checked against the current plan and cost/usage limits. See [Vercel Firewall](https://vercel.com/docs/vercel-firewall) and [WAF usage and pricing](https://vercel.com/docs/vercel-firewall/vercel-waf/usage-and-pricing). No firewall rule has been verified or changed here.
+- Confirm the twice-daily initial-launch moderation/inbox routine can be maintained, choose a low-volume onboarding plan, and establish a lawful, reachable operator-unavailability escalation contact. The backlog thresholds above are internal operating targets only; they do not create an SLA or shut off intake.
 - Confirm privacy inbox deliverability, monitoring ownership, deadline tracking, incident contacts, and operator-unavailability coverage.
 - Approve a production backup/recovery and post-deletion reconciliation procedure; development restore evidence is insufficient.
 - Review and version the approved code/documentation through a scoped, explicit path list. Never stage the entire worktree: unrelated changes and local operational artifacts must remain untouched.

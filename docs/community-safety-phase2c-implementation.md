@@ -1,6 +1,6 @@
 # WERKS Phase 2C — Account Moderation Implementation Report
 
-Status: implemented locally; database migration prepared but not applied. This report documents code-level verification only. It is not a legal compliance determination.
+**Historical implementation report — status as of its preparation.** At that point, the account-moderation migration was prepared but not applied, and verification was code-level only. Later project records document development migration and UAT work, but this review found no later UAT evidence specifically exercising account warnings, suspensions, bans, restoration, and session revocation end to end. The old migration status must not be read as current database state, and later unrelated UAT must not be treated as account-moderation verification. Production behavior remains unverified. This is not a legal compliance determination.
 
 ## Implementation summary
 
@@ -36,7 +36,7 @@ The workspace already contained many unrelated uncommitted changes. They were pr
 
 The current restriction table stores only one current restriction per user. Historical warnings, restrictions, restorations, and per-post ban hides remain in `community_moderation_events`. The user foreign key on current restriction state uses cascade on actual user deletion; the moderation-event subject uses `SET NULL`, preserving the event if an account is later removed through a separate approved process. No user or post deletion is performed by this feature.
 
-Migration was not applied. The app's new restriction and account moderation paths require migration 0017 before production-like runtime testing. `npx drizzle-kit check` passed locally; it checks migration consistency and does not apply migrations or prove live database state.
+At the time of this report, migration 0017 had not been applied. The app's restriction and account-moderation paths require that schema before runtime use. The recorded `npx drizzle-kit check` passed locally; it checks migration consistency and does not apply migrations or prove live database state. Verify the current development schema and migration history through the separately authorized process before relying on these controls; do not infer present state from this historical report.
 
 ## Security verification and limits
 

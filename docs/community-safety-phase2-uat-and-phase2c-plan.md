@@ -3,6 +3,8 @@
 **Prepared:** 2026-11-26\
 **Scope:** documentation only. No application code, database, migration, or deployment changes were made for this document.
 
+> **Historical plan:** This document's Phase 2C proposal and “not implemented” status describe the plan as of 2026-11-26. Account moderation was implemented later; see [the Phase 2C implementation report](community-safety-phase2c-implementation.md). That report is also historical and does not establish current schema state or production UAT. No account-moderation-specific end-to-end UAT evidence was found in the reviewed documentation.
+
 ## Phase 2A/2B UAT result
 
 The product owner reports that all nine core manual UAT scenarios passed. This records the owner's acceptance result; individual screenshots, timestamps, report references, and a per-case execution log were not supplied, so this document does not claim independent browser re-verification.

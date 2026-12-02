@@ -5,11 +5,13 @@
 **Local origin requested:** `http://localhost:3003`\
 **Scope:** local implementation and read-only development database verification. No migration was applied; production, Vercel, source activation, push, and deployment were untouched.
 
-> **Historical status:** The migration, credential, and localhost statements below describe the state when this report was first written. Since then, the owner authorized migration `0011` on `werks-c3-dev`, the replacement OpenAI key was validated, development-only integration tests passed and were cleaned up, and localhost is running on port 3003. See [the Phase C5.1 integration report](community-feed-phase-c5-integration-report.md) for current results.
+> **Historical status:** This report is a snapshot of the implementation and environment when it was first written; its migration, provider, test, and localhost statements are not current-state assertions. Later development integration evidence is in [the Phase C5.1 integration report](community-feed-phase-c5-integration-report.md). The current-source clarification below governs the retired report-retry behavior and present queue boundaries.
+
+> **Current-source clarification (2026-12-02):** Reports are currently accepted from anonymous and signed-in visitors. The report-retry workflow described below and in the original C5.1 integration evidence has since been retired. The current report retry API returns `409` and does not call moderation providers. Current report submission itself does not rerun rules or call OpenAI/Web Risk; it queues the report for human review and may temporarily hide a post only when an eligible high-confidence safety signal was already recorded. There is an administrator queue for submitted reports, but no administrator queue for every post awaiting publication checks. New posts that require provider checks remain private when those checks are unavailable. Treat older authentication, reassessment, retry, and “no routine queue” statements as historical, not current operating instructions.
 
 ## Summary
 
-Phase C5 interaction code is implemented locally. The homepage/feed design and existing post card layout were preserved. Appreciation and bookmarks are persistent server-side interactions, saved community posts have their own page, share actions use stable post URLs, and reports trigger bounded automated reassessment. Existing localStorage Saved Jobs remain available at `/saved-jobs`.
+Phase C5 interaction code is implemented locally. The homepage/feed design and existing post card layout were preserved. Appreciation and bookmarks are persistent server-side interactions, saved community posts have their own page, share actions use stable post URLs, and reports were reassessed by the implementation in effect at that time. Existing localStorage Saved Jobs remain available at `/saved-jobs`.
 
 The implementation is **not live against Neon yet**: migration `0011_community_c5_interactions` is prepared but deliberately unapplied. Existing public feed rendering remains usable before migration, showing zero interaction state if the new tables do not exist. Interaction writes and Saved Posts will report an unavailable state until the owner approves and applies the migration to development.
 
@@ -45,7 +47,7 @@ The implementation is **not live against Neon yet**: migration `0011_community_c
 - Metadata uses the WERKS brand and a sanitized, shortened post excerpt. Contributor names, emails, and other account data are not included in share metadata.
 - No share counters or tracking were added.
 
-## Reports and reassessment
+## Reports and reassessment (historical C5 behavior; see current-source clarification above)
 
 - The post menu opens a keyboard-accessible native dialog with the requested report reasons and an optional 500-character explanation.
 - A report requires an authenticated user, same-origin request, a currently public post, and the reporter cannot report their own post.
@@ -55,7 +57,7 @@ The implementation is **not live against Neon yet**: migration `0011_community_c
 - A clear existing rule violation, severe moderation result, or Web Risk threat can remove a post from public visibility. A suspicious shortened URL combined with a scam report and unavailable reputation/moderation checks can be temporarily hidden as high-risk uncertain content. Otherwise uncertain or unsupported report types remain published and are recorded as `insufficient_evidence` rather than treating reports as proof.
 - A clean OpenAI result is not treated as validation of job availability, employer legitimacy, factual accuracy, duplicates, or copyright. For those report types, the result remains insufficient evidence unless a separate safety check finds a violation.
 - Reassessment checks for an exact active-post fingerprint match and records that signal. A duplicate match alone does not remove a post because the same opportunity may be legitimately shared more than once.
-- Provider outages leave the report in `retry_pending`; the reporter may retry at most twice after the initial attempt (three total attempts). Reassessment is deduplicated and only the original reporter can use the retry endpoint.
+- **Historical behavior only:** Provider outages left a report in `retry_pending`; at that time the reporter could retry twice after the initial attempt. This report-retry workflow is retired; see the current-source clarification above and the C5.1 integration report addendum. Do not direct users to retry a report.
 - Google Web Risk is not configured. HTTP(S) syntax checks are not URL reputation verification. No claim is made that a job, employer, link destination, or copyright status has been verified.
 
 ## Emergency administration
@@ -109,7 +111,7 @@ The community tests mock moderation providers and use structural checks for the 
 2. Add `AUTH_URL=http://localhost:3003` locally if the Auth.js callback needs an explicit base URL. `AUTH_SECRET` and Google credentials were present; `AUTH_URL` was not.
 3. Set `COMMUNITY_MAX_REPORTS_PER_DAY=5` (or another chosen limit) locally. Identify the trusted owner's internal `users.id` on `werks-c3-dev`, then set `COMMUNITY_ADMIN_USER_IDS` to that ID and restart the local app.
 4. Review migration `0011_community_c5_interactions.sql`. Explicitly approve before running `npm run db:migrate`; at the time of this report, the development DB has `0011` as its only pending migration. Do not run the migration against production.
-5. Start `npm run dev -- --port 3003`, then manually verify Google sign-in, appreciation count and persistence, bookmark/unbookmark, Saved Posts privacy, permalink, WhatsApp/copy sharing, report duplicate/rate limits, service failure retry, admin removal, and admin reassessment using test accounts and clearly identified test posts on `werks-c3-dev` only.
+5. **Historical UAT proposal:** the report-retry check in this list is retired and unsupported. Do not repeat completed scenarios unnecessarily; any separately approved future development verification should test current pending-on-provider-failure behavior, not report retry, using synthetic records on `werks-c3-dev` only.
 6. Decide whether URL reputation via Google Web Risk is required before a public beta. If enabled, assess the Cloud project/billing and configure its key only after approval; don't treat current URL format checks as reputation checks.
 7. Review the remaining dependency audit findings and privacy/takedown copy before Phase C6. No push or deployment was performed.
 
@@ -117,6 +119,6 @@ The community tests mock moderation providers and use structural checks for the 
 
 - C5 API integration is blocked until migration `0011` is approved and applied. There are no live C5 interaction records yet.
 - Report rate limiting is per authenticated account, not per IP. A trusted proxy/IP source is not configured; do not trust arbitrary forwarded headers.
-- The reporting system is automated and has no routine human moderation queue. Severe/legal exceptions can be handled by the protected admin removal endpoint; restoration remains subject to rule and moderation checks.
+- **Historical statement, superseded:** the original report said there was no routine human moderation queue. Current source provides a protected, paginated administrator queue for submitted reports. It does not provide an administrator queue for all posts awaiting publication checks. Post removal and restoration remain protected and audited.
 - Clean moderation is not proof that a vacancy exists or that an employer, application URL, factual claim, or use of copyrighted material is legitimate.
 - `AUTH_URL` and `COMMUNITY_ADMIN_USER_IDS` are missing in current local configuration. The local server was not running at `localhost:3003` during the final check.

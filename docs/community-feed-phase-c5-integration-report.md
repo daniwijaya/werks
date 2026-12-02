@@ -5,6 +5,8 @@
 **Environment:** Neon development branch `werks-c3-dev`; local application on `http://localhost:3003`\
 **Production, Vercel, deployment, push, source activation, and R2:** untouched
 
+> **Current-source clarification (2026-12-02):** The report retry endpoint exercised in this historical development test has since been retired. The current endpoint returns `409` without provider calls. The test below records behavior at the time and is not evidence that report retries remain available. Current report submission accepts anonymous and signed-in visitors; the historical `401` checks below do not verify the current anonymous flow. Separately, post publication checks fail closed: an unavailable required provider leaves the candidate post private as `pending_moderation`. There is an administrator report queue, but no administrator queue for all pending publication checks.
+
 ## 1. Credential exposure and remediation
 
 - **Root cause:** a prior terminal search used `rg` against `.env.local`. `rg` prints the matching line by default, including the assigned value. This was a shell diagnostic mistake; no application logger printed the OpenAI key.
@@ -47,6 +49,8 @@ All 24 checks passed:
 The default report limit remains five per account per 24 hours. The temporary server used two only to exercise the configurable rate-limit path; that override was removed before leaving port 3003 running.
 
 ### Provider outage and retry
+
+**Historical UAT evidence; workflow retired.** The steps and outcomes below describe the report-retry implementation that existed during this test. They must not be used as a current recovery procedure. Current source disables automated report retries. The result also does not establish that an administrator can inspect every post left pending by unavailable publication checks.
 
 `scripts/validate-c51-retry.mjs` tested the outage route using a separate temporary local server on port 3004 with a deliberately invalid **test-only** key. It did not use or expose the replacement key on that server. The report entered `retry_pending`; retry while the provider remained unavailable returned `service_unavailable`; the third attempt through the normal server and valid replacement key completed as `insufficient_evidence`. The database recorded three attempts. The test users, post, report, and session were removed afterward. Port 3004 was stopped.
 

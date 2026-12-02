@@ -152,18 +152,34 @@ WERKS has one operator and no verified deputy or alerting service. Before launch
 
 ## 11. Tabletop exercise (no live incident)
 
-Run on paper or in a private local document; use invented names and facts only. Do not change gates, credentials, sessions, providers, or database records.
+Run on paper or in a restricted local document; use invented facts only. Do not change gates, credentials, sessions, providers, or database records. The 2026-12-02 exercise was guided conversationally with synthetic details only; no real notice, provider contact, or system action occurred.
 
-- [ ] Scenario: a public link accidentally exposes a synthetic export; note discovery time and severity.
-- [ ] Identify first containment steps and who is authorized to take them.
-- [ ] Draft the incident timeline and separate confirmed facts from unknowns.
-- [ ] Identify affected data categories and which providers may hold relevant evidence.
-- [ ] Find Article 46's 3×24-hour language; list counsel questions about controller, trigger, authority, and public notice.
-- [ ] Locate official provider support routes and identify which are unavailable on current free plans.
-- [ ] Draft—but do not send—user and authority notices using the templates above.
-- [ ] Explain how restore could resurrect deleted data and how reconciliation would work.
-- [ ] Test operator-unavailability escalation without sharing secrets or enabling access.
-- [ ] Record gaps, owner, and due date; update the launch checklist after review.
+- [x] Scenario: a public link accidentally exposes an export; note discovery time and provisional severity.
+- [x] Identify first containment steps and authorized role.
+- [x] Separate confirmed, suspected, and unknown facts in a timeline.
+- [x] Identify relevant data categories and provider evidence limitations.
+- [x] Review Article 46's 3×24-hour language and list counsel questions about applicability, trigger, authority, and public notice.
+- [x] Review official provider support routes and limitations on the verified plans.
+- [x] Decide to prepare, but not send, user and authority notices; no filled notice was sent or retained as an actual case record.
+- [x] Decide whether restoration is warranted and identify the risk of reintroducing deleted data.
+- [x] Exercise operator-unavailability boundaries without sharing secrets or granting access.
+- [x] Record exercise gaps and launch blockers; assign completion evidence before public launch.
+
+### Tabletop record — 2026-12-02 (completed exercise; hypothetical only)
+
+**Scenario:** a synthetic tester reports that a temporary JSON export link was accessible without sign-in. Whether the file ever contained real personal data, who accessed it, and whether it was downloaded are unknown. No actual incident or operational action occurred.
+
+**Operator decisions:** provisional SEV 2 because unauthorized access is reported and real personal data cannot yet be ruled out; raise to SEV 1 if evidence meets the SOP's critical threshold. Start the internal timeline at the 09:15 WIB report. Confirmed: report time and the tester's assertion of unauthenticated access. Suspected: public exposure and possible personal data. Unknown: actual contents, affected people, duration, accessors, and downloads. Proposed first actions: restrict public access without altering the original evidence, pause affected export creation/distribution, and preserve sanitized access/configuration metadata and a timestamped decision log in protected storage.
+
+**Step 2 decisions:** after hypothetical revocation, the share service reports three successful anonymous requests, without identifying visitors or confirming download. The export is encrypted; whether real personal data was present, whether a key was exposed/shared through the same channel, and whether anyone could read the contents remain unknown. The operator would preserve sanitized access logs, file metadata, checksum, access-setting history, and timeline in restricted storage. Do not infer downloads or unique people from request count. Check encryption method and key-delivery separation/recipient verification without recording the key. Maintain provisional SEV 2; reassess if evidence confirms serious personal-data exposure or key compromise. The free provider plan has no private technical ticket; use official documentation and any verified private security/privacy route, and keep community questions general and sanitized. No actual provider contact or operational change occurred.
+
+**Step 3 decisions:** the operator set a conservative internal target of 72 hours from 09:15 WIB (the report time), while recognizing that this is not a definitive legal-clock determination. Provisional SEV 2 remains. Two unsent draft notices would be prepared in parallel for potentially affected people and the competent institution, using confirmed facts, explicit unknowns, chronology, containment, and recovery actions; drafts must not claim a confirmed breach without evidence. Counsel questions include whether Article 46 applies, the legal trigger, recipient and official channel, notice when scope is incomplete, effect of encryption/key uncertainty, any public-notice duty, and evidence retention. No notice was sent, provider contacted, or counsel consulted. In a real incident, review must not cause a legal deadline to be missed.
+
+**Step 4 decisions:** in the hypothetical 18-hour operator outage, a trusted contact may receive a general emergency message, attempt the agreed alternate contact route, track/remind about the already-running deadline, and use a pre-authorized legal-counsel contact if necessary. The contact has no WERKS system or incident-record access and cannot make technical or statutory-notification decisions. No passwords, database credentials, API keys, TOTP, recovery codes, session tokens, or sensitive incident notes are delegated. The internal target continues to run; at the stated return time, 50 hours 15 minutes remain. Provisional SEV 2 remains. No actual delegation or contact occurred.
+
+**Step 5 decisions:** keep export delivery paused until the sharing cause is fixed, other links are checked, recipient verification and separate key delivery are reviewed, revocation/deletion and access controls pass synthetic tests, residual risk is documented, and the operator explicitly approves resumption. Do not restore the database without an integrity/availability reason; an unnecessary restore could reintroduce deleted data. Preserve only necessary encrypted evidence (timeline, relevant logs, metadata/checksum, access-revocation and delivery-verification records, investigation/notice decisions). Apply a scoped, reviewed legal hold when justified and remove retained copies when the hold and investigative need end. Close only after containment, cause, scope, residual uncertainty, legal notice assessment, evidence/hold disposition, and operator approval are recorded. Proposed follow-ups: identify an approved delivery method and host-specific access/log procedures; verify revocation and recipient controls with synthetic data; establish provider and counsel escalation routes; complete the operator-unavailability plan; define evidence/hold review and release tracking. No service was reactivated, database restored, file deleted, provider contacted, or notice sent.
+
+**Exercise outcome and open blockers:** the operator maintained provisional SEV 2 throughout; no conclusion that personal data was or was not accessed was made. The exercise covered identification, triage, containment, evidence, provider limitations, Article 46 assessment, notification planning, operator unavailability, recovery, closure, and post-incident actions. Public-launch blockers remain: (1) name the export host and establish its access-log/evidence-retention capabilities; (2) verify a private provider escalation route where available; (3) establish a reachable Indonesian legal adviser and confirm the competent authority and submission channel; and (4) define an alternate contact route and deadline reminder/continuity plan without privileged access. Proposed owner: sole platform operator; completion dates and evidence are not yet recorded in a launch tracker. These items are not satisfied merely by completing this tabletop.
 
 ## Legal and official provider references
 
