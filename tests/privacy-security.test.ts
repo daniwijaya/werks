@@ -219,7 +219,7 @@ test("privacy request contact details are public and available without signing i
   const policy = readFileSync(resolve(process.cwd(), "app/[info]/page.tsx"), "utf8");
   const contact = readFileSync(resolve(process.cwd(), "app/contact/page.tsx"), "utf8");
   assert.match(policy, /heading: "7\. Privacy Requests and Your Rights"/);
-  assert.match(policy, /ask for access to or correction, export, or deletion of your personal information/);
+  assert.match(policy, /Email WERKS to request access to or correction, a copy or export, processing restriction, consent withdrawal where consent applies, account deletion/);
   assert.match(policy, /emailLink: "werks\.indonesia@gmail\.com"/);
   assert.match(policy, /href=\{`mailto:\$\{section\.emailLink\}`\}/);
   assert.match(contact, /Privacy Requests/);
